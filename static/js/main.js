@@ -1,3 +1,10 @@
+// Reload pages restored from browser back-forward cache so CSRF tokens stay fresh
+window.addEventListener('pageshow', function (event) {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});
+
 // Modern Interactive Enhancements
 document.addEventListener('DOMContentLoaded', function () {
   // Mobile sidebar toggle with backdrop overlay

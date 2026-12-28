@@ -622,8 +622,13 @@
         <p class="login-subtitle">Please enter your details to sign in</p>
 
         <!-- Django Flash Messages (Single-device session warning, logout, errors) -->
-        {% if messages %}
+        {% if messages or request.GET.csrf_retry %}
         <div class="login-alert-box">
+          {% if request.GET.csrf_retry %}
+          <div class="login-alert login-alert-warning">
+            <span>Your security token expired or the page was cached. Please sign in again.</span>
+          </div>
+          {% endif %}
           {% for message in messages %}
           <div class="login-alert login-alert-{{ message.tags|default:'info' }}">
             <span>{{ message }}</span>
@@ -772,8 +777,35 @@
   </script>
   {% endif %}
 
-  <!-- Password Visibility Toggle Script -->
+  <!-- Password Visibility Toggle & CSRF Freshness Script -->
   <script>
+    (function () {
+      function getCookie(name) {
+        const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+        return match ? decodeURIComponent(match[1]) : '';
+      }
+      const initialCsrfCookie = getCookie('csrftoken');
+
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) {
+          window.location.reload();
+        }
+      });
+
+      function syncCsrfCookie() {
+        const currentCsrfCookie = getCookie('csrftoken');
+        if (initialCsrfCookie && currentCsrfCookie && currentCsrfCookie !== initialCsrfCookie) {
+          window.location.reload();
+        }
+      }
+      window.addEventListener('focus', syncCsrfCookie);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+          syncCsrfCookie();
+        }
+      });
+    })();
+
     function toggleLoginPassword() {
       const pwdInput = document.getElementById('id_password');
       const eyeSvg = document.getElementById('eyeIconSvg');

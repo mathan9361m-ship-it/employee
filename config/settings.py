@@ -70,6 +70,7 @@ CSRF_COOKIE_SECURE = False
 CSRF_COOKIE_SAMESITE = 'Lax'
 SESSION_COOKIE_SAMESITE = 'Lax'
 CSRF_COOKIE_HTTPONLY = False
+CSRF_FAILURE_VIEW = 'apps.users.views.csrf_failure_view'
 
 # Application definition
 INSTALLED_APPS = [

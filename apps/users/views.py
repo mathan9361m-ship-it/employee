@@ -164,3 +164,32 @@ def verify_admin_access(request):
     return render(request, 'users/admin_verify_password.html', {
         'next_url': next_url
     })
+
+
+def csrf_failure_view(request, reason=""):
+    """Gracefully recover from stale/rotated CSRF tokens instead of showing a raw 403 debug page."""
+    from django.urls import reverse
+
+    is_ajax = (
+        request.headers.get('x-requested-with') == 'XMLHttpRequest'
+        or 'application/json' in request.headers.get('accept', '').lower()
+    )
+    if is_ajax:
+        return JsonResponse({
+            'success': False,
+            'error': 'Your security token expired. Please refresh the page and try again.',
+            'reason': reason,
+        }, status=403)
+
+    user = getattr(request, 'user', None)
+    if request.path in ('/login/', '/logout/') or not getattr(user, 'is_authenticated', False):
+        return redirect(f"{reverse('login')}?csrf_retry=1")
+
+    from django.http import HttpResponse
+    from django.template.loader import get_template
+
+    html = get_template('errors/csrf_failure.html').render({
+        'reason': reason,
+        'referer': request.META.get('HTTP_REFERER', ''),
+    })
+    return HttpResponse(html, status=403)
