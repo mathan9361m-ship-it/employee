@@ -1,0 +1,258 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$720000$z6YHVGM19BH2b79m7ty1bJ$D8r2MFKFPMqpppQS9t84QfEcfBdfU+7GP5djvoq7GJc=",
+      "last_login": "2026-10-12T13:15:01.770Z",
+      "is_superuser": true,
+      "username": "NETCOM",
+      "first_name": "NETCOM",
+      "last_name": "Administrator",
+      "email": "admin@ncpli.com",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2026-10-12T07:31:25.516Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$720000$cCDeIKlo8thssWYBFju8FN$kpXu0q5RWx1n0SA4wZ/Pv74ggnIxgPGEq2Yxs7bF4yg=",
+      "last_login": "2026-10-15T08:29:53.405Z",
+      "is_superuser": false,
+      "username": "hr",
+      "first_name": "HR",
+      "last_name": "Manager",
+      "email": "hr@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-10-12T07:31:25.793Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 5,
+    "fields": {
+      "password": "pbkdf2_sha256$720000$IT8XE53o3DPdRRl1eNpgfQ$N6bsLVdYXktGauLV6ohCCZXE5/9KgIBH5aSHMnJgkyQ=",
+      "last_login": "2026-10-12T11:10:44.926Z",
+      "is_superuser": false,
+      "username": "emp1",
+      "first_name": "Goutham",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-10-12T11:10:36.029Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "departments.department",
+    "pk": 1,
+    "fields": {
+      "name": "Management",
+      "code": "MGT",
+      "description": "Executive and Administrative Leadership",
+      "created_at": "2026-10-12T07:31:25.504Z"
+    }
+  },
+  {
+    "model": "departments.department",
+    "pk": 2,
+    "fields": {
+      "name": "Human Resource",
+      "code": "HR",
+      "description": "People Operations & Talent",
+      "created_at": "2026-10-12T07:31:25.506Z"
+    }
+  },
+  {
+    "model": "departments.department",
+    "pk": 3,
+    "fields": {
+      "name": "IT",
+      "code": "IT",
+      "description": "Software Development & Systems",
+      "created_at": "2026-10-12T07:31:25.509Z"
+    }
+  },
+  {
+    "model": "departments.department",
+    "pk": 4,
+    "fields": {
+      "name": "Administration",
+      "code": "ADM",
+      "description": "General Administration & Facilities",
+      "created_at": "2026-10-12T07:31:25.510Z"
+    }
+  },
+  {
+    "model": "departments.department",
+    "pk": 5,
+    "fields": {
+      "name": "developer",
+      "code": "DEV",
+      "description": "developer Department",
+      "created_at": "2026-10-12T07:31:26.350Z"
+    }
+  },
+  {
+    "model": "departments.designation",
+    "pk": 1,
+    "fields": {
+      "department": 1,
+      "title": "System Admin",
+      "description": ""
+    }
+  },
+  {
+    "model": "departments.designation",
+    "pk": 2,
+    "fields": {
+      "department": 2,
+      "title": "HR Manager",
+      "description": ""
+    }
+  },
+  {
+    "model": "departments.designation",
+    "pk": 3,
+    "fields": {
+      "department": 3,
+      "title": "Frontend Developer",
+      "description": ""
+    }
+  },
+  {
+    "model": "departments.designation",
+    "pk": 4,
+    "fields": {
+      "department": 5,
+      "title": "developer",
+      "description": ""
+    }
+  },
+  {
+    "model": "employees.employee",
+    "pk": 1,
+    "fields": {
+      "user": 1,
+      "employee_code": "ADM001",
+      "role": "ADMIN",
+      "department": 1,
+      "designation": 1,
+      "phone": "9876543200",
+      "address": "Tamil Nadu",
+      "joining_date": "2026-06-19",
+      "basic_salary": "60000.00",
+      "casual_leave_balance": 1,
+      "raw_password": "Netcom@2026@Netcom",
+      "profile_picture": "",
+      "document": "",
+      "is_active_employee": true,
+      "created_at": "2026-10-12T07:31:26.330Z",
+      "updated_at": "2026-10-12T11:25:50.911Z"
+    }
+  },
+  {
+    "model": "employees.employee",
+    "pk": 2,
+    "fields": {
+      "user": 2,
+      "employee_code": "HR001",
+      "role": "HR",
+      "department": 2,
+      "designation": 2,
+      "phone": "9876543210",
+      "address": "Tamil Nadu",
+      "joining_date": "2026-06-19",
+      "basic_salary": "60000.00",
+      "casual_leave_balance": 1,
+      "raw_password": "hr12345",
+      "profile_picture": "",
+      "document": "",
+      "is_active_employee": true,
+      "created_at": "2026-10-12T07:31:26.338Z",
+      "updated_at": "2026-10-12T11:25:52.102Z"
+    }
+  },
+  {
+    "model": "employees.employee",
+    "pk": 5,
+    "fields": {
+      "user": 5,
+      "employee_code": "202612",
+      "role": "HR",
+      "department": null,
+      "designation": 4,
+      "phone": "+91 63693 58582",
+      "address": "",
+      "joining_date": "2026-10-12",
+      "basic_salary": "15000.00",
+      "casual_leave_balance": 1,
+      "raw_password": "emp12345",
+      "profile_picture": "employee_documents/386984146_73cf8ac6-31c7-448b-aa3b-0840d9b313a7.jpg",
+      "document": "",
+      "is_active_employee": true,
+      "created_at": "2026-10-12T11:10:36.449Z",
+      "updated_at": "2026-10-12T11:25:49.942Z"
+    }
+  },
+  {
+    "model": "payroll.salarystructure",
+    "pk": 1,
+    "fields": {
+      "employee": 1,
+      "basic_salary": "60000.00",
+      "hra": "8000.00",
+      "allowances": "4000.00",
+      "pf_deduction": "1800.00",
+      "tax_deduction": "1200.00",
+      "updated_at": "2026-10-12T07:31:26.333Z"
+    }
+  },
+  {
+    "model": "payroll.salarystructure",
+    "pk": 2,
+    "fields": {
+      "employee": 2,
+      "basic_salary": "60000.00",
+      "hra": "8000.00",
+      "allowances": "4000.00",
+      "pf_deduction": "1800.00",
+      "tax_deduction": "1200.00",
+      "updated_at": "2026-10-12T07:31:26.341Z"
+    }
+  },
+  {
+    "model": "dashboard.dashboardbanner",
+    "pk": 1,
+    "fields": {
+      "title": "Netcom HR Announcement",
+      "image": "dashboard_banners/சனன_எறமபன_பரய_உதவ.png",
+      "uploaded_by": 2,
+      "is_active": false,
+      "created_at": "2026-10-12T10:06:15.954Z",
+      "updated_at": "2026-10-12T10:06:15.954Z"
+    }
+  },
+  {
+    "model": "dashboard.dashboardbanner",
+    "pk": 2,
+    "fields": {
+      "title": "Netcom HR Announcement",
+      "image": "dashboard_banners/netcom_logo_1.png",
+      "uploaded_by": 2,
+      "is_active": true,
+      "created_at": "2026-10-12T10:30:21.646Z",
+      "updated_at": "2026-10-12T10:30:21.646Z"
+    }
+  }
+]
